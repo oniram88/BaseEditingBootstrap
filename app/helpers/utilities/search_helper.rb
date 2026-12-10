@@ -78,7 +78,9 @@ module Utilities
                       else
                         if klazz.respond_to?(:defined_enums) && klazz.defined_enums.key?(field.to_s)
                           type = :enum
-                        else
+                        elsif klazz.respond_to?(:type_for_attribute)
+                          # In versioni meno recenti di rails <= 7.1 non era presente type_for_attribute
+                          # nel concern ActiveModel::Attributes
                           type = klazz.type_for_attribute(field).type
                         end
                         case type
