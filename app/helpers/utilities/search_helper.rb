@@ -70,7 +70,7 @@ module Utilities
 
     ##
     # Restituisce il template corretto per la tripletta, andando a ricercare il tipo di campo attraverso le informazioni
-    # che column_for_attribute può restituirci
+    # che type_for_attribute può restituirci
     def template_for_column(klazz, field, partial_type)
       generic_field = case field
                       when :created_at, :updated_at
@@ -79,7 +79,7 @@ module Utilities
                         if klazz.respond_to?(:defined_enums) && klazz.defined_enums.key?(field.to_s)
                           type = :enum
                         else
-                          type = klazz.column_for_attribute(field).type
+                          type = klazz.type_for_attribute(field).type
                         end
                         case type
                         when :boolean

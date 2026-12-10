@@ -57,6 +57,30 @@ RSpec.describe Utilities::SearchHelper, type: :helper do
 
   describe "#render_cell_field" do
 
+    context "with virtual model" do
+      let(:obj) {
+
+        a = Class.new do
+          include ActiveModel::API
+          include ActiveModel::Attributes
+
+          attribute :bilancio
+          attribute :importo
+
+          def self.name
+            "CheckImportItem"
+          end
+        end
+
+        a.new(bilancio: 100, importo: 90)
+      }
+
+      it "renders virtual attribute" do
+        expect(helper.render_cell_field(obj, :bilancio)).to have_tag(:td, text: "100")
+        expect(helper.render_cell_field(obj, :importo)).to have_tag(:td, text: "90")
+      end
+    end
+
     context "post model" do
       let(:obj) { create(:post, :other, title: "Titolo", description: "desc") }
 
