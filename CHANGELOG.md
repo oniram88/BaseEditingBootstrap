@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## 2.1.4 - 2026-12-10
+#### Bug Fixes
+- Reso possibili non usare la paginazione (#34) - (9d50381) - Marino Bonetti
+
+- - -
+
 ## 2.1.3 - 2026-12-10
 #### Bug Fixes
 - In caso di rails vecchio - (0a4a931) - Marino Bonetti
