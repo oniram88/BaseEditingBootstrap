@@ -2,6 +2,13 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## 2.1.3 - 2026-12-10
+#### Bug Fixes
+- In caso di rails vecchio - (0a4a931) - Marino Bonetti
+- Correzione estrapolazione type per modelli non ActiveRecord - (9007315) - Marino Bonetti
+
+- - -
+
 ## 2.1.2 - 2026-12-10
 #### Bug Fixes
 - Change Method to check limits and rendering data from column info - (7368a9e) - Marino Bonetti
