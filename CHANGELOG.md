@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## 2.1.2 - 2026-12-10
+#### Bug Fixes
+- Change Method to check limits and rendering data from column info - (7368a9e) - Marino Bonetti
+
+- - -
+
 ## 2.1.1 - 2026-11-24
 #### Refactoring
 - Spostamento helper in support per convenienza di altre apps (#33) - (dce0042) - Marino Bonetti
