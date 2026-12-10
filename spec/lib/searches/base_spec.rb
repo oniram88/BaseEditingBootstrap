@@ -78,7 +78,7 @@ module BaseEditingBootstrap
           allow(ransack_double).to receive_message_chain(:sorts).and_return([])
           expect(ransack_double).to receive_message_chain(:sorts=).with(["id"])
           expect(ransack_double).to receive_message_chain(:result).with(distinct: distinct_received).and_return(double_res)
-          expect(double_res).to receive(:page).with(page_received)
+          expect(double_res).to receive(:page).with(page_received).and_return(double_res)
           query
         end
       end
@@ -106,6 +106,15 @@ module BaseEditingBootstrap
         it "does not try to resolve its attribute" do
           expect { query.to_sql }.not_to raise_error
         end
+      end
+    end
+
+    context "skipping pagination" do
+      let(:search_params) { {params: {q: {s: "id asc"}, page: 12}} }
+
+      it "does not call page" do
+        instance.limitless_results!
+        expect(instance.results.limit_value).to be_nil
       end
     end
 

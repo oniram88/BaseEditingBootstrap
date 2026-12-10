@@ -21,6 +21,7 @@ module BaseEditingBootstrap::Searches
       @sorts = sorts
       @distinct = distinct
       @display_action_column = display_action_column
+      @_skip_pagination = false
     end
 
     ##
@@ -33,9 +34,19 @@ module BaseEditingBootstrap::Searches
       relation = query.result(distinct: @distinct)
       relation = distinct_order_columns(relation, query.sorts) if @distinct && query.sorts.any?
 
+      unless @_skip_pagination
+        relation = relation.page(params[:page])
+      end
+
+      Rails.logger.debug { "[Ransack] params:#{params} - sql: #{relation.to_sql}" }
+
       relation
-        .tap { |q| Rails.logger.debug { "[Ransack] params:#{params} - sql: #{q.to_sql}" } }
-        .page(params[:page])
+    end
+
+    ##
+    # Il risultato della ricerca sarà senza paginazione all'interno del blocco passato
+    def limitless_results!
+      @_skip_pagination = true
     end
 
     # PostgreSQL richiede che le colonne usate nell'ORDER BY siano nel SELECT quando DISTINCT è attivo.
