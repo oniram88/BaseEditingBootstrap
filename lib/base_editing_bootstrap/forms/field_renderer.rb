@@ -91,8 +91,8 @@ module BaseEditingBootstrap::Forms
     end
 
     def determine_by_attribute_type
-      if form.object.class.respond_to?(:type_for_attribute)
-        @type = form.object.class.type_for_attribute(field).type
+      if form.object.class.respond_to?(:column_for_attribute)
+        @type = form.object.class.column_for_attribute(field).type
 
         # If nil, check for single attachment
         if @type.nil? && form.object.respond_to?(:"#{field}_attachment")
@@ -108,7 +108,7 @@ module BaseEditingBootstrap::Forms
       when :date
         @generic_field = "date"
       when :decimal
-        locals[:scale] = form.object.class.type_for_attribute(field).scale || 2
+        locals[:scale] = form.object.class.column_for_attribute(field).scale || 2
         @generic_field = "decimal"
       when :float
         locals[:scale] = 2
