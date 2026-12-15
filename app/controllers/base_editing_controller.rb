@@ -15,6 +15,8 @@ class BaseEditingController < RestrictedAreaController
   ##
   # Configure default sort in the index query.
   # Works like documented in https://activerecord-hackery.github.io/ransack/getting-started/sorting/#sorting-in-the-controller
+  # For relation take a look at https://activerecord-hackery.github.io/ransack/getting-started/sorting/#sorting-on-association-attributes
+  # and remember the #permitted_attributes and #permitted_associations methods in the policy to allow the sorting on association attributes
   class_attribute :default_sorts, default: ["id"]
 
   ##
