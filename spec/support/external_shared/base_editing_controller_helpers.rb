@@ -205,6 +205,22 @@ RSpec.shared_examples "base editing controller" do |factory: nil, only: [], exce
   end
 end
 
+##
+# Verifica l'ordine dei risultati senza parametri di ricerca.
+# Definire default_sort_records e expected_default_sort_records con le factory;
+# url_for_index può essere sovrascritto per controller con route personalizzate.
+RSpec.shared_examples "base editing controller default sort" do
+  let(:url_for_index) { url_for(default_sort_records.first.class) }
+
+  it "orders index results by the default sort" do
+    default_sort_records
+    get url_for_index
+
+    expect(response).to have_http_status(:ok)
+    expect(assigns(:search_instance).results.map(&:id)).to eq(expected_default_sort_records.map(&:id))
+  end
+end
+
 default_unathorized_failure = -> { raise "TODO - passare proc con richiesta che dovrà fallire" }
 
 RSpec.shared_examples "fail with unauthorized" do |request: default_unathorized_failure|
@@ -221,4 +237,3 @@ RSpec.shared_examples "fail with unauthorized" do |request: default_unathorized_
     expect(flash.to_hash).to include("error" => be_present)
   end
 end
-

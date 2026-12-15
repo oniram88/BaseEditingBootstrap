@@ -28,6 +28,12 @@ RSpec.describe "Controller Namespaced Class", type: :request do
         let(:default_sorts) { ["title"] }
         let(:default_distinct) { false }
       end
+
+      it_behaves_like "base editing controller default sort" do
+        let(:url_for_index) { customer_posts_path }
+        let(:default_sort_records) { [create(:post, title: "Zulu"), create(:post, title: "Alpha")] }
+        let(:expected_default_sort_records) { default_sort_records.reverse }
+      end
     end
 
     describe "namespaced resources withouth namespaced model" do

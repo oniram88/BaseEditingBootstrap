@@ -356,6 +356,18 @@ RSpec.describe "ServiceControllers", type: :request do
 end
 ```
 
+Per verificare anche l'ordine effettivo del sort di default, usare l'esempio condiviso
+`"base editing controller default sort"`. I record vanno creati con le factory in un
+ordine diverso da quello atteso; la route `url_for_index` è sovrascrivibile:
+
+```ruby
+it_behaves_like "base editing controller default sort" do
+  let(:url_for_index) { services_path }
+  let(:default_sort_records) { [create(:service, name: "Zulu"), create(:service, name: "Alpha")] }
+  let(:expected_default_sort_records) { default_sort_records.reverse }
+end
+```
+
 Model:
 
 ```ruby
