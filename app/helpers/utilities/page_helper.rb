@@ -65,7 +65,7 @@ module Utilities::PageHelper
   def error_messages_for(obj, field)
     if obj.errors.include?(field)
       msg = obj.errors.full_messages_for(field).join(",")
-      content_tag(:div, icon("x-circle-fill", msg), class: "invalid-feedback")
+      content_tag(:div, icon("x-circle-fill", msg), class: "invalid-feedback d-block")
     end
   end
 end

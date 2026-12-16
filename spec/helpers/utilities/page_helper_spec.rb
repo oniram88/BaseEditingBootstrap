@@ -71,4 +71,23 @@ RSpec.describe Utilities::PageHelper, type: :helper do
     end
   end
 
+  describe "#error_messages_for" do
+    let(:user) { build(:user) }
+
+    it "renders the field errors with an icon in a visible feedback container" do
+      user.errors.add(:username, "is invalid")
+      user.errors.add(:username, "is too short")
+
+      messages = user.errors.full_messages_for(:username).join(",")
+      result = helper.error_messages_for(user, :username)
+
+      expect(result).to have_tag("div.invalid-feedback.d-block", text: /#{Regexp.escape(messages)}/)
+      expect(result).to have_tag("i.bi-x-circle-fill")
+    end
+
+    it "does not render feedback when the field has no errors" do
+      expect(helper.error_messages_for(user, :username)).to be_nil
+    end
+  end
+
 end
