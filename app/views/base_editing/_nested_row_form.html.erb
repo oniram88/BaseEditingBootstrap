@@ -2,7 +2,9 @@
 
   <% policy(form.object).editable_attributes.each do |field| %>
     <td>
-      <%= form_print_field(form, field) %>
+      <div class="d-flex">
+        <%= form_print_field(form, field) %>
+      </div>
       <%= error_messages_for(form.object, field) %>
     </td>
 

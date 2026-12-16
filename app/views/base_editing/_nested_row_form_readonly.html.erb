@@ -1,7 +1,9 @@
 <tr id="<%= dom_id(form.object) %>">
   <% policy(form.object).editable_attributes.each do |field| %>
     <td>
-      <%= form_print_field(form, field, readonly: true) %>
+      <div class="d-flex">
+        <%= form_print_field(form, field, readonly: true) %>
+      </div>
       <%= error_messages_for(form.object, field) %>
     </td>
   <% end %>

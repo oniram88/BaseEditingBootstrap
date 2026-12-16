@@ -37,7 +37,7 @@ RSpec.describe "Nested Attributes Form", type: :request do
               with_tag("tr.nested-form-wrapper#new_address", with: {"data-new-record" => "true"})
 
               [:street, :cap, :city].each do |field|
-                with_tag("td>input", with: {type: "text", name: "company[addresses_attributes][NEW_RECORD][#{field}]"})
+                with_tag("td>div.d-flex>input", with: {type: "text", name: "company[addresses_attributes][NEW_RECORD][#{field}]"})
               end
 
               with_tag("td>button", with: {"data-action": "nested-form#remove"})
@@ -90,7 +90,7 @@ RSpec.describe "Nested Attributes Form", type: :request do
               with_tag("tbody>tr") do
 
                 [:street, :cap, :city].each do |field|
-                  with_tag("td>input", with: {type: "text", name: "company[addresses_attributes][0][#{field}]"})
+                  with_tag("td>div.d-flex>input", with: {type: "text", name: "company[addresses_attributes][0][#{field}]"})
                 end
 
               end
@@ -126,8 +126,8 @@ RSpec.describe "Nested Attributes Form", type: :request do
 
       it "is expected to rendere error in correct cell" do
         is_expected.to have_tag("tr#new_address>td") do
-          with_tag("input.is-invalid", with: {type: "text", name: "company[addresses_attributes][0][street]"})
-          with_tag(".invalid-feedback", seen: "Street non può essere lasciato in bianco")
+          with_tag("div.d-flex>input.is-invalid", with: {type: "text", name: "company[addresses_attributes][0][street]"})
+          with_tag(">.invalid-feedback.d-block", seen: "Street non può essere lasciato in bianco")
         end
       end
 
