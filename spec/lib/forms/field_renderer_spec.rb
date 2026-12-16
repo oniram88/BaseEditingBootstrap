@@ -305,7 +305,7 @@ RSpec.describe BaseEditingBootstrap::Forms::FieldRenderer, type: :helper do
         expect(html).to have_tag('template', with: {'data-nested-form-target' => 'template'}) do
           with_tag('tr.nested-form-wrapper#new_address', with: {'data-new-record' => 'true'})
           [:street, :cap, :city].each do |field|
-            with_tag('td>input', with: {type: 'text', name: "company[addresses_attributes][NEW_RECORD][#{field}]"})
+            with_tag('td>div.d-flex>input', with: {type: 'text', name: "company[addresses_attributes][NEW_RECORD][#{field}]"})
           end
           with_tag('td>button', with: {'data-action' => 'nested-form#remove'})
           with_tag('td>input', with: {'name' => 'company[addresses_attributes][NEW_RECORD][_destroy]', 'type' => 'hidden', 'value' => 'false'})
