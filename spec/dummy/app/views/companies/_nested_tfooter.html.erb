@@ -1,0 +1,10 @@
+<%# locals: (form:) -%>
+<% if form.object_name.include?("[shipping_addresses_attributes]") %>
+  <tfoot>
+  <tr>
+    <td colspan="4" class="text-end">
+      Shipping addresses: <span data-nested-footer-target="count">0</span>
+    </td>
+  </tr>
+  </tfoot>
+<% end %>

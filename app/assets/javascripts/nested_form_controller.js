@@ -14,12 +14,16 @@ export default class extends NestedForm {
   }
 
   add(e) {
+    this.dispatch("beforeAdd", {bubbles: true, details: {originalEvent: e}});
     super.add(e);
+    this.dispatch("afterAdd", {bubbles: true, details: {originalEvent: e}});
     this.check_for_enabling_add_button();
   }
 
   remove(e) {
+    this.dispatch("beforeRemove", {bubbles: true, details: {originalEvent: e}});
     super.remove(e);
+    this.dispatch("afterRemove", {bubbles: true, details: {originalEvent: e}});
     this.check_for_enabling_add_button();
   }
 

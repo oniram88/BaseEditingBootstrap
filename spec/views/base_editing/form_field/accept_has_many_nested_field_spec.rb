@@ -41,4 +41,13 @@ RSpec.describe "base_editing/form_field", type: :view do
     expect(rows.map { |row| row.at_css("td").text.strip }).to eq ["Alpha Street", "Zebra Street"]
   end
 
+  it "renders a custom nested table footer with the nested form builder" do
+    stub_template(
+      "base_editing/_nested_tfooter.html.erb" =>
+        '<tfoot><tr><td class="custom-footer"><%= form.object_name %></td></tr></tfoot>'
+    )
+
+    expect(subject).to have_tag("tfoot>tr>td.custom-footer", seen: "company[addresses_attributes][2]")
+  end
+
 end

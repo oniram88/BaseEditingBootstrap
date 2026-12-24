@@ -1,0 +1,15 @@
+<%# locals: (form:, field:, new_object:) -%>
+<%= render "base_editing/form_field/accept_has_many_nested_field",
+           form:,
+           field:,
+           new_object:,
+           table_attributes: {
+             class: "table table-striped",
+             data: {
+               controller: ["nested-footer"],
+               action: [
+                 "nested-form:afterAdd->nested-footer#update",
+                 "nested-form:afterRemove->nested-footer#update"
+               ]
+             }
+           } %>
