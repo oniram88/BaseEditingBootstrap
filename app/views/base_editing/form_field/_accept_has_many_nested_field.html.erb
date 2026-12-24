@@ -1,10 +1,14 @@
-<%# locals: (form:, field:,new_object:) -%>
+<%# locals: (form:, field:,new_object:,table_attributes:{class: "table",data:{controller:[],action:[]}}) -%>
 <%
+  controller_data = table_attributes.delete(:data) || {}
+  table_attributes[:class] = table_attributes.fetch(:class, "table")
+
+  raise ArgumentError, "controller should be an array" unless controller_data[:controller].is_a?(Array)
+  raise ArgumentError, "action should be an array" unless controller_data[:action].is_a?(Array)
 
   ##
   # Costruisco le opzioni per limitare tramite interfaccia (ricevuta da configurazione di Rails nested_attributes_for)
   # il numero di nested elements
-  controller_data = {controller: 'nested-form'}
   if (limit = form.object.class.nested_attributes_options[field].dig(:limit))
     controller_data["nested-form-limit-value"] = \
       case limit
@@ -22,9 +26,13 @@
     fields_for_attributes<<form.object.public_send(field).public_send(sorted_by)
   end
 
+  controller_data[:action] = controller_data[:action].compact.join(" ").html_safe
+  controller_data[:controller] = ['nested-form', *controller_data[:controller]].compact.join(" ").html_safe
+  table_attributes[:data] = controller_data
+
 %>
 
-<%= content_tag :table, class: "table", data: controller_data do %>
+<%= content_tag :table, **table_attributes do %>
 
   <thead>
   <tr>
@@ -56,6 +64,9 @@
 
   </tbody>
 
+  <%= form.fields_for field, new_object do |form_for_sections| %>
+    <%= render "nested_tfooter", form: form_for_sections %>
+  <% end %>
 
 <% end %>
 
