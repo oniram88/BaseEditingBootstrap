@@ -48,6 +48,7 @@ RSpec.describe "Nested Attributes Form", type: :request do
             # Body
             with_tag("tbody>tr", count: 1)
             with_tag("tbody>tr", with: {"data-nested-form-target" => "target"})
+            without_tag("tfoot")
 
           end
 
@@ -55,7 +56,16 @@ RSpec.describe "Nested Attributes Form", type: :request do
       end
 
       it "render nested elements add button with limit value" do
-        is_expected.to have_tag(".form-shipping_addresses-input-group table", with: {"data-nested-form-limit-value": "3"})
+        is_expected.to have_tag(
+          ".form-shipping_addresses-input-group table",
+          with: {
+            "data-controller": "nested-form nested-footer",
+            "data-action": "nested-form:afterAdd->nested-footer#update nested-form:afterRemove->nested-footer#update",
+            "data-nested-form-limit-value": "3"
+          }
+        ) do
+          with_tag("tfoot>tr>td>span", with: {"data-nested-footer-target": "count"}, seen: "0")
+        end
       end
 
       it "render form with has_one nested element initialized" do

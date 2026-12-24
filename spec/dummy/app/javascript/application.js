@@ -10,3 +10,5 @@ const application = Application.start()
 import NestedForm from 'nested_form_controller'
 application.register('nested-form', NestedForm)
 
+import NestedFooter from 'nested_footer_controller'
+application.register('nested-footer', NestedFooter)
